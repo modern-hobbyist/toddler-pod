@@ -154,6 +154,7 @@ public final class HomeActivity extends Activity implements PlayerService.Listen
         unregisterReceiver(storageChanged);
         unregisterReceiver(comeBack);
         if (boxLink != null) boxLink.stop();
+        if (wheelClick != null) wheelClick.release();
         if (player != null) player.setListener(null);
         unbindService(connection);
         super.onDestroy();
@@ -320,8 +321,8 @@ public final class HomeActivity extends Activity implements PlayerService.Listen
         if (a == KeyMap.Action.NONE) return false;
         if (parentMode) {
             switch (a) {
-                case WHEEL_FORWARD: case NEXT: menu.move(1); return true;
-                case WHEEL_BACK: case PREVIOUS: menu.move(-1); return true;
+                case WHEEL_FORWARD: case NEXT: menu.move(1); click(); return true;
+                case WHEEL_BACK: case PREVIOUS: menu.move(-1); click(); return true;
                 case SELECT: menu.select(); return true;
                 case BACK: menu.back(); return true;
                 case PLAY_PAUSE: // pause/resume only; never start an album hidden behind the menu
@@ -336,8 +337,8 @@ public final class HomeActivity extends Activity implements PlayerService.Listen
             case WHEEL_FORWARD:
             case WHEEL_BACK: {
                 int dir = a == KeyMap.Action.WHEEL_FORWARD ? 1 : -1;
-                if (!playingScreen) view.move(dir);
-                else if (player != null && player.trackCount() > 1) pickSong(dir);
+                if (!playingScreen) { view.move(dir); click(); }
+                else if (player != null && player.trackCount() > 1) { pickSong(dir); click(); }
                 else volume(dir); // one long file (Pooh, Gruffalo): nothing to pick, so the wheel is volume
                 return true;
             }
@@ -554,6 +555,13 @@ public final class HomeActivity extends Activity implements PlayerService.Listen
     }
 
     private BoxLink boxLink;
+    private WheelClick wheelClick;
+
+    private void click() {
+        if (!prefs.wheelClick()) return;
+        if (wheelClick == null) wheelClick = new WheelClick();
+        wheelClick.tick();
+    }
 
     /** A card went into the box: play its item. Returns the item id, or null if the card isn't paired. */
     private String playCard(String uid) {

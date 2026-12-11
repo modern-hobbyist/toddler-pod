@@ -111,6 +111,10 @@ final class ParentMenu {
             r.add(new Row("Hidden", String.valueOf(liveHidden().size()), true, pushing(hidden)));
             r.add(new Row("Max volume", pct(p.volumeCap()), true, pushing(maxVolume)));
             r.add(new Row("Display timeout", timeoutLabel(host.screenTimeoutMs()), true, pushing(timeout)));
+            final Prefs prefs = p;
+            r.add(new Row("Wheel click", p.wheelClick() ? "On" : "Off", false, new Runnable() {
+                @Override public void run() { prefs.setWheelClick(!prefs.wheelClick()); }
+            }));
             long sleep = host.sleepRemainingMs();
             r.add(new Row("Sleep timer", sleep <= 0 ? "Off" : ((sleep + 59_999) / 60_000) + " min left", true, pushing(sleepTimer)));
             r.add(new Row("Background", backgroundLabel(p.background()), true, pushing(background)));

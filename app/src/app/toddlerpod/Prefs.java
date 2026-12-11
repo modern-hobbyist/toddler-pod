@@ -36,6 +36,9 @@ final class Prefs {
 
     // ---- volume cap, background, display timeout -----------------------------
 
+    boolean wheelClick() { return p.getBoolean("wheelClick", true); }
+    void setWheelClick(boolean on) { p.edit().putBoolean("wheelClick", on).apply(); }
+
     float volumeCap() { return p.getFloat("volumeCap", DEFAULT_VOLUME_CAP); }
 
     void setVolumeCap(float f) { p.edit().putFloat("volumeCap", f).apply(); }
