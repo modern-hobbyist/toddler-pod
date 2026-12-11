@@ -1,0 +1,4 @@
+video/blender/out/
+__pycache__/
+*.lock
+.~*

@@ -1,0 +1,504 @@
+{
+ "meshes_dir": "meshes",
+ "output_dir": "out",
+ "fps": 30,
+ "resolution": [
+  1920,
+  1080
+ ],
+ "samples": 96,
+ "parts": [
+  {
+   "name": "shell",
+   "file": "shell.stl",
+   "material": "pla",
+   "color": "#E8561C",
+   "layer_axis": "z",
+   "explode": [
+    0,
+    0,
+    115
+   ],
+   "moves": {
+    "1": [
+     0,
+     0,
+     115
+    ]
+   }
+  },
+  {
+   "name": "ring",
+   "file": "ring.stl",
+   "material": "pla_glow",
+   "color": "#F4F4F0",
+   "layer_axis": "z",
+   "explode": [
+    0,
+    0,
+    145
+   ],
+   "emission": "#2BC8C4",
+   "emission_strength": 12,
+   "moves": {
+    "1": [
+     0,
+     0,
+     145
+    ]
+   }
+  },
+  {
+   "name": "base",
+   "file": "base.stl",
+   "material": "pla",
+   "color": "#E8561C",
+   "layer_axis": "z",
+   "explode": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "card",
+   "file": "card.stl",
+   "material": "pla",
+   "color": "#ECEBE6",
+   "layer_axis": "y",
+   "explode": [
+    0,
+    0,
+    195
+   ],
+   "moves": {
+    "0": [
+     0,
+     0,
+     195
+    ]
+   }
+  },
+  {
+   "name": "pn532_pcb",
+   "file": "pn532_pcb.stl",
+   "material": "pcb",
+   "color": "#B3202A",
+   "layer_axis": "none",
+   "explode": [
+    0,
+    45,
+    57
+   ],
+   "moves": {
+    "1": [
+     0,
+     0,
+     115
+    ],
+    "2": [
+     0,
+     0,
+     63
+    ],
+    "3": [
+     0,
+     45,
+     63
+    ]
+   },
+   "builder": "pcb",
+   "antenna": true,
+   "trace": "#D24A30",
+   "components": [
+    {
+     "type": "qfn",
+     "at": [
+      0,
+      27
+     ],
+     "size": [
+      7,
+      7
+     ],
+     "height": 0.9
+    },
+    {
+     "type": "crystal",
+     "at": [
+      -9,
+      18
+     ],
+     "size": [
+      8,
+      3.4
+     ],
+     "height": 1.8
+    },
+    {
+     "type": "dip",
+     "at": [
+      9,
+      17
+     ],
+     "size": [
+      5.5,
+      8
+     ],
+     "height": 2.4,
+     "positions": 2
+    },
+    {
+     "type": "cap",
+     "at": [
+      -5,
+      33
+     ],
+     "size": [
+      1.6,
+      0.8
+     ]
+    },
+    {
+     "type": "cap",
+     "at": [
+      5,
+      33
+     ],
+     "size": [
+      1.6,
+      0.8
+     ]
+    },
+    {
+     "type": "cap",
+     "at": [
+      -6,
+      22
+     ],
+     "size": [
+      1.0,
+      0.5
+     ]
+    },
+    {
+     "type": "cap",
+     "at": [
+      6,
+      22
+     ],
+     "size": [
+      1.0,
+      0.5
+     ]
+    },
+    {
+     "type": "res",
+     "at": [
+      -2,
+      14
+     ],
+     "size": [
+      1.6,
+      0.8
+     ]
+    },
+    {
+     "type": "res",
+     "at": [
+      2,
+      14
+     ],
+     "size": [
+      1.6,
+      0.8
+     ]
+    },
+    {
+     "type": "res",
+     "at": [
+      -11,
+      28
+     ],
+     "size": [
+      1.6,
+      0.8
+     ]
+    },
+    {
+     "type": "cap",
+     "at": [
+      11,
+      28
+     ],
+     "size": [
+      2.0,
+      1.25
+     ],
+     "height": 1.0
+    },
+    {
+     "type": "pads",
+     "at": [
+      0,
+      37.5
+     ],
+     "count": 4,
+     "pitch": 2.54
+    }
+   ]
+  },
+  {
+   "name": "battery",
+   "file": "battery.stl",
+   "material": "metal",
+   "color": "#C9CCD2",
+   "roughness": 0.35,
+   "explode": [
+    0,
+    85,
+    57
+   ],
+   "moves": {
+    "1": [
+     0,
+     0,
+     115
+    ],
+    "2": [
+     0,
+     0,
+     63
+    ],
+    "3": [
+     0,
+     85,
+     63
+    ]
+   },
+   "builder": "lipo"
+  },
+  {
+   "name": "feather",
+   "file": "feather.stl",
+   "material": "pcb",
+   "color": "#16181E",
+   "layer_axis": "none",
+   "explode": [
+    -10,
+    -50,
+    63
+   ],
+   "moves": {
+    "1": [
+     0,
+     0,
+     115
+    ],
+    "2": {
+     "t": [
+      0,
+      0,
+      115
+     ],
+     "r": [
+      0,
+      -4.5,
+      0
+     ],
+     "pivot": [
+      49.4,
+      -16.016,
+      36.3
+     ]
+    },
+    "3": {
+     "t": [
+      -3.5,
+      0,
+      115
+     ],
+     "r": [
+      0,
+      -4.5,
+      0
+     ],
+     "pivot": [
+      49.4,
+      -16.016,
+      36.3
+     ]
+    },
+    "4": {
+     "t": [
+      -3.5,
+      0,
+      63
+     ],
+     "r": [
+      0,
+      -4.5,
+      0
+     ],
+     "pivot": [
+      49.4,
+      -16.016,
+      36.3
+     ]
+    },
+    "5": [
+     -25,
+     -50,
+     63
+    ]
+   },
+   "material_regions": [
+    {
+     "box": [
+      [
+       43,
+       -21,
+       37.3
+      ],
+      [
+       52,
+       -11,
+       42
+      ]
+     ],
+     "material": "metal",
+     "color": "#D9DBDF",
+     "roughness": 0.18
+    }
+   ]
+  },
+  {
+   "name": "switch",
+   "file": "switch.stl",
+   "material": "rubber",
+   "color": "#1C1C1F",
+   "layer_axis": "none",
+   "explode": [
+    45,
+    0,
+    57
+   ],
+   "moves": {
+    "1": [
+     0,
+     0,
+     115
+    ],
+    "2": [
+     0,
+     0,
+     63
+    ],
+    "3": [
+     45,
+     0,
+     63
+    ]
+   }
+  },
+  {
+   "name": "lever",
+   "file": "lever_seated.stl",
+   "material": "metal",
+   "color": "#D8DADE",
+   "roughness": 0.2,
+   "explode": [
+    45,
+    0,
+    57
+   ],
+   "attach": "switch"
+  }
+ ],
+ "explode": {
+  "frames": 240,
+  "lens": 65,
+  "fstop": 5.6,
+  "dist": 6.5,
+  "dist_exploded": 6.0,
+  "stage_frames": 14,
+  "stage_gap": 1,
+  "hold_frames": 26
+ },
+ "tumble": {
+  "frames": 180,
+  "lens": 50,
+  "fstop": 8.0,
+  "dist": 5.0,
+  "minis": 40,
+  "glow": 8,
+  "seed": 3,
+  "hero_start_deg": [
+   -14,
+   8,
+   -125
+  ],
+  "hero_end_deg": [
+   10,
+   -8,
+   -55
+  ]
+ },
+ "liquid": {
+  "frames": 255,
+  "parts": [
+   "shell",
+   "ring",
+   "base",
+   "card"
+  ],
+  "axis": "x",
+  "form_seconds": 2.6,
+  "point_seconds": 2.2,
+  "cool_at": 5.9,
+  "cool_seconds": 1.0,
+  "lens": 55,
+  "fstop": 4.0,
+  "dist": 6.0,
+  "blob_mm": 3.2,
+  "threshold": 0.2,
+  "reflection_strength": 2.5
+ },
+ "exposure": -2.0,
+ "strip_strength": 30,
+ "snap": {
+  "frames": 120,
+  "distance": 0.8,
+  "lens": 60,
+  "fstop": 5.6,
+  "inner_distance": 0.45,
+  "pop_frames": 5,
+  "pop_stagger": 5,
+  "slam_frames": 5,
+  "slam_gap": 6,
+  "orbit_deg": [
+   -26,
+   -24,
+   -18,
+   -12,
+   -8,
+   -6
+  ],
+  "dist_exploded": 4.9
+ },
+ "snapmetal": {
+  "spread": 0.75,
+  "hold_frames": 14,
+  "slam_frames": 5,
+  "slam_gap": 8,
+  "outer_only": true,
+  "top_z_mm": 44.0,
+  "xy_lead": 0.45,
+  "z_lag": 0.3,
+  "inward_from": 0.8,
+  "swirl_amt": 0.08,
+  "pause_seconds": 0.05,
+  "z_end": 0.82,
+  "outer_band_mm": 6.0
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "volumes": {
+  "shell": 98247.1,
+  "ring": 1797.2,
+  "base": 34956.7,
+  "card": 8986.5
+ },
+ "xor_vs_reference_mm3": {
+  "shell": 68.5,
+  "ring": 0.4,
+  "base": 39.5
+ },
+ "clash_mm3": {
+  "pn532_pcb": 0.0,
+  "pn532_parts": 0.0,
+  "switch": 1.188,
+  "lever_seated": -0.0,
+  "battery": 0.0,
+  "usb_plug": 0.0,
+  "feather_component_boxes": [
+   [
+    [
+     [
+      -1.3,
+      -27.46,
+      35.53
+     ],
+     [
+      49.5,
+      -4.6,
+      37.1
+     ]
+    ],
+    29.629
+   ]
+  ]
+ },
+ "card_vs_box_by_lift_mm3": [
+  [
+   0,
+   0.0
+  ],
+  [
+   0.5,
+   0.0
+  ],
+  [
+   2,
+   0.0
+  ],
+  [
+   5,
+   0.0
+  ],
+  [
+   10,
+   0.0
+  ],
+  [
+   20,
+   0.0
+  ],
+  [
+   30,
+   0.0
+  ],
+  [
+   40,
+   0.0
+  ]
+ ],
+ "card_seated_bounds": [
+  [
+   -28.0,
+   -1.5,
+   7.3
+  ],
+  [
+   28.0,
+   1.5,
+   71.3
+  ]
+ ],
+ "card_proud_mm": 24.0,
+ "card_0.3_below_seat_overlap_mm3": 3.791,
+ "tag_to_antenna_mm": {
+  "card_centred": 4.18,
+  "card_against_front_wall": 4.58,
+  "card_against_reader_wall": 3.78,
+  "card_reversed_centred": 5.22
+ },
+ "tag_centre_vs_antenna_centre_z": [
+  24.2,
+  24.2
+ ],
+ "base_twist_clash_mm3": [
+  [
+   0,
+   0.0
+  ],
+  [
+   -5,
+   0.0
+  ],
+  [
+   -10,
+   0.0
+  ],
+  [
+   -15,
+   0.0
+  ],
+  [
+   -20,
+   0.0
+  ],
+  [
+   -25,
+   0.0
+  ],
+  [
+   -30,
+   0.0
+  ]
+ ],
+ "base_at_entry_drop_clash_mm3": [
+  [
+   1,
+   0.0
+  ],
+  [
+   2,
+   0.0
+  ],
+  [
+   3,
+   0.0
+  ],
+  [
+   4.5,
+   0.0
+  ]
+ ],
+ "base_locked_drop_0.5_clash_mm3": 13.928,
+ "base_sweep_max_clash_mm3": 0.0
+}

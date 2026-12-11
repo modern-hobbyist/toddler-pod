@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toddler Pod</title>
+<style>
+  :root { --body: #e9eaec; --body2: #cfd2d6; --wheel: #f7f7f8; --label: #8a8f96; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #1d1f23; font: 13px -apple-system, system-ui, sans-serif; color: #aab0b8; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; user-select: none; -webkit-user-select: none; }
+  #stage { transform-origin: center center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+  .device { position: relative; width: 540px; padding: 30px 30px 40px; border-radius: 46px;
+    background: linear-gradient(160deg, var(--body), var(--body2));
+    box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.8), inset 0 -3px 6px rgba(0,0,0,.12); }
+  .screen { width: 480px; height: 360px; border-radius: 10px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 8px #111, 0 0 0 9px #9aa0a6; }
+  .screen img { width: 100%; height: 100%; display: block; image-rendering: auto; }
+  .screen .wait { position: absolute; inset: 30px 30px auto; height: 360px; display: flex; align-items: center; justify-content: center; color: #666; }
+
+  .wheel { position: relative; width: 300px; height: 300px; margin: 46px auto 0; border-radius: 50%;
+    background: radial-gradient(circle at 50% 35%, #fff, var(--wheel) 60%, #e6e7e9);
+    box-shadow: inset 0 2px 3px rgba(255,255,255,.9), inset 0 -4px 10px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.18);
+    touch-action: none; cursor: grab; }
+  .wheel.turning { cursor: grabbing; }
+  .wheel svg.labels { position: absolute; inset: 0; pointer-events: none; }
+  .center { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #fafafa, #dcdee1);
+    box-shadow: 0 1px 2px rgba(0,0,0,.25), inset 0 1px 0 #fff; cursor: pointer; }
+  .pressed { filter: brightness(.88); }
+  .zone-flash { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .15s; }
+
+  .side { position: absolute; left: -9px; width: 9px; border-radius: 4px 0 0 4px; background: linear-gradient(90deg, #b9bcc1, #d9dbde);
+    box-shadow: -1px 1px 2px rgba(0,0,0,.3); cursor: pointer; }
+  .side.up { top: 120px; height: 52px; }
+  .side.down { top: 182px; height: 52px; }
+  .side.latched { background: #3d8bff; }
+  .side-label { position: absolute; left: -34px; font-size: 11px; color: #777; pointer-events: none; }
+
+  .help { max-width: 560px; text-align: center; line-height: 1.6; }
+  .help kbd { background: #2c2f35; border-radius: 4px; padding: 1px 5px; color: #d6dae0; font: 11px ui-monospace, monospace; }
+  .help button { background: #2c2f35; color: #d6dae0; border: 0; border-radius: 6px; padding: 5px 10px; cursor: pointer; font: inherit; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="device">
+    <div class="screen"><img id="screen" alt=""></div>
+    <div class="side up" data-key="vol_up" title="Volume up (shift-click to hold)"></div>
+    <div class="side down" data-key="vol_down" title="Volume down (shift-click to hold)"></div>
+    <span class="side-label" style="top:138px">+</span>
+    <span class="side-label" style="top:198px">&minus;</span>
+
+    <div class="wheel" id="wheel">
+      <svg class="labels" viewBox="0 0 300 300">
+        <g fill="var(--label)">
+          <text x="150" y="34" text-anchor="middle" font-size="15" font-weight="600" letter-spacing="1.5" font-family="-apple-system, system-ui, sans-serif">MENU</text>
+          <!-- next: two triangles + bar -->
+          <path d="M248 141 l9 9 -9 9z M257 141 l9 9 -9 9z"/><rect x="266" y="141" width="2.6" height="18"/>
+          <!-- previous -->
+          <path d="M52 141 l-9 9 9 9z M43 141 l-9 9 9 9z"/><rect x="31.4" y="141" width="2.6" height="18"/>
+          <!-- play/pause -->
+          <path d="M134 255 l11 8 -11 8z"/><rect x="151" y="255" width="3.5" height="16"/><rect x="158" y="255" width="3.5" height="16"/>
+        </g>
+      </svg>
+      <div class="center" id="center"></div>
+    </div>
+  </div>
+
+  <div class="help">
+    Drag around the wheel (or scroll over it) to turn it. Click MENU, &#9198;, &#9197;, &#9199; or the center.
+    Hold anything to hold the button. <b>Shift-click</b> a side volume button to latch it held.<br>
+    Keys: <kbd>&larr;</kbd><kbd>&rarr;</kbd> wheel &middot; <kbd>Enter</kbd> center &middot; <kbd>Esc</kbd> menu &middot;
+    <kbd>Space</kbd> play/pause &middot; <kbd>P</kbd><kbd>N</kbd> prev/next &middot; <kbd>-</kbd><kbd>=</kbd> volume (hold) &middot;
+    <kbd>M</kbd> parent mode<br>
+    <button id="parent">Parent mode (M)</button>
+    <button id="sound">Click sound: on</button>
+    <span id="status">connecting&hellip;</span>
+  </div>
+</div>
+
+<script>
+const STEP_DEG = 24;           // one wheel click per 24 degrees: 15 per turn
+const HOLD_MS = 400;           // pressing a ring button this long without turning holds it
+
+// ---- talk to the server -------------------------------------------------
+let chain = Promise.resolve(); // keep events in order
+function key(name, action = 'tap') {
+  chain = chain.then(() => fetch(`/key?key=${name}&action=${action}`, { method: 'POST' }).catch(() => {}));
+}
+
+// ---- screen --------------------------------------------------------------
+// One frame at a time: the server holds each request until the screen changes.
+const img = document.getElementById('screen');
+let seq = -1, shown = 0;
+const status = document.getElementById('status');
+setInterval(() => { status.textContent = shown ? `screen: ${shown} fps` : 'screen: no frames (is the emulator running?)'; shown = 0; }, 1000);
+async function frames() {
+  for (;;) {
+    try {
+      const r = await fetch(`/frame?after=${seq}`, { cache: 'no-store' });
+      if (r.status === 200) {
+        seq = +r.headers.get('X-Seq');
+        shown++;
+        const url = URL.createObjectURL(await r.blob());
+        const old = img.src;
+        img.src = url;
+        await img.decode().catch(() => {});
+        if (old.startsWith('blob:')) URL.revokeObjectURL(old);
+      }
+    } catch (e) {
+      await new Promise(res => setTimeout(res, 1000)); // server restarting
+    }
+  }
+}
+frames();
+
+// ---- fit the window ------------------------------------------------------
+const stage = document.getElementById('stage');
+function fit() {
+  stage.style.transform = '';
+  const r = stage.getBoundingClientRect();
+  const s = Math.min(1, (innerHeight - 20) / r.height, (innerWidth - 20) / r.width);
+  stage.style.transform = `scale(${s})`;
+}
+addEventListener('resize', fit); fit();
+
+// ---- click sound -----------------------------------------------------------
+let soundOn = true, audio;
+function tick() {
+  if (!soundOn) return;
+  audio = audio || new AudioContext();
+  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+  o.type = 'square'; o.frequency.value = 2200;
+  g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.015);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 0.02);
+}
+document.getElementById('sound').onclick = e => { soundOn = !soundOn; e.target.textContent = 'Click sound: ' + (soundOn ? 'on' : 'off'); };
+
+// ---- the wheel -------------------------------------------------------------
+const wheel = document.getElementById('wheel'), center = document.getElementById('center');
+const ZONES = { top: 'menu', right: 'next', bottom: 'play_pause', left: 'previous' };
+let drag = null;
+
+function geom(e) {
+  const r = wheel.getBoundingClientRect();
+  const x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+  return { angle: Math.atan2(y, x) * 180 / Math.PI, x, y };
+}
+function zoneOf(x, y) {
+  if (Math.abs(x) > Math.abs(y)) return x > 0 ? 'right' : 'left';
+  return y > 0 ? 'bottom' : 'top';
+}
+function step(dir) { key(dir > 0 ? 'wheel_forward' : 'wheel_back'); tick(); }
+
+wheel.addEventListener('pointerdown', e => {
+  if (e.target === center) return;
+  const g = geom(e);
+  wheel.setPointerCapture(e.pointerId);
+  wheel.classList.add('turning');
+  drag = { last: g.angle, acc: 0, total: 0, zone: ZONES[zoneOf(g.x, g.y)], held: false };
+  drag.timer = setTimeout(() => {
+    if (drag && Math.abs(drag.total) < 8) { drag.held = true; key(drag.zone, 'down'); wheel.classList.add('pressed'); }
+  }, HOLD_MS);
+});
+wheel.addEventListener('pointermove', e => {
+  if (!drag || drag.held) return;
+  const a = geom(e).angle;
+  let d = a - drag.last;
+  if (d > 180) d -= 360; if (d < -180) d += 360;
+  drag.last = a; drag.acc += d; drag.total += d;
+  while (drag.acc >= STEP_DEG) { step(1); drag.acc -= STEP_DEG; }    // clockwise = forward
+  while (drag.acc <= -STEP_DEG) { step(-1); drag.acc += STEP_DEG; }
+});
+function endDrag() {
+  if (!drag) return;
+  clearTimeout(drag.timer);
+  if (drag.held) key(drag.zone, 'up');
+  else if (Math.abs(drag.total) < 8) { key(drag.zone); flash(); }
+  wheel.classList.remove('turning', 'pressed');
+  drag = null;
+}
+wheel.addEventListener('pointerup', endDrag);
+wheel.addEventListener('pointercancel', endDrag);
+function flash() { wheel.classList.add('pressed'); setTimeout(() => wheel.classList.remove('pressed'), 90); }
+
+let scrollAcc = 0;
+wheel.addEventListener('wheel', e => {
+  e.preventDefault();
+  scrollAcc += e.deltaY;
+  while (scrollAcc >= 40) { step(1); scrollAcc -= 40; }
+  while (scrollAcc <= -40) { step(-1); scrollAcc += 40; }
+}, { passive: false });
+
+// Center and side buttons: real press and release, so holding works.
+function holdable(el, name, latchable) {
+  el.addEventListener('pointerdown', e => {
+    e.stopPropagation();
+    if (latchable && e.shiftKey) {
+      const on = !el.classList.contains('latched');
+      el.classList.toggle('latched', on);
+      key(name, on ? 'down' : 'up');
+      return;
+    }
+    if (el.classList.contains('latched')) return;
+    el.setPointerCapture(e.pointerId);
+    el.classList.add('pressed');
+    key(name, 'down');
+  });
+  const up = () => { if (el.classList.contains('pressed')) { el.classList.remove('pressed'); key(name, 'up'); } };
+  el.addEventListener('pointerup', up);
+  el.addEventListener('pointercancel', up);
+}
+holdable(center, 'center', false);
+document.querySelectorAll('.side').forEach(el => holdable(el, el.dataset.key, true));
+document.getElementById('parent').onclick = () => key('parent');
+
+// ---- keyboard ----------------------------------------------------------------
+const KEYMAP = {
+  ArrowRight: 'wheel_forward', ArrowDown: 'wheel_forward', ArrowLeft: 'wheel_back', ArrowUp: 'wheel_back',
+  Enter: 'center', Escape: 'menu', Backspace: 'menu', ' ': 'play_pause',
+  n: 'next', p: 'previous', '=': 'vol_up', '+': 'vol_up', '-': 'vol_down', m: 'parent',
+};
+addEventListener('keydown', e => {
+  const name = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (!name || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  if (name.startsWith('wheel')) { step(name === 'wheel_forward' ? 1 : -1); return; }
+  key(name, 'down');
+});
+addEventListener('keyup', e => {
+  const name = KEYMAP[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (!name || name.startsWith('wheel')) return;
+  key(name, 'up');
+});
+</script>
+</body>
+</html>

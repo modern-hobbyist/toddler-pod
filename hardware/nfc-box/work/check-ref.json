@@ -1,0 +1,217 @@
+{
+ "mode": "reference geometry",
+ "volumes": {
+  "shell": 78870.3,
+  "ring": 1797.1,
+  "base": 25235.5,
+  "card": 8986.5
+ },
+ "bbox": {
+  "shell": [
+   -50.85,
+   -37.5,
+   0.0,
+   50.85,
+   37.5,
+   47.3
+  ],
+  "ring": [
+   -42.7,
+   -12.7,
+   44.9,
+   42.7,
+   12.7,
+   47.3
+  ],
+  "base": [
+   -48.75,
+   -35.4,
+   0.0,
+   48.75,
+   35.4,
+   4.0
+  ]
+ },
+ "clash_mm3": {
+  "pn532_pcb": 0.0,
+  "pn532_parts": 0.0,
+  "switch": 1.188,
+  "lever_seated": -0.0,
+  "battery": 0.0,
+  "usb_plug": 0.0,
+  "usb_plug_shell": 0.0,
+  "jst_plug": 0.0,
+  "jst_wire_bend": 0.0,
+  "feather_components": []
+ },
+ "clash_note": "expected contact: the two Feather pins pass through the board holes (board bbox), nothing else",
+ "card_vs_box_by_lift_mm3": [
+  [
+   0,
+   0.0
+  ],
+  [
+   0.5,
+   0.0
+  ],
+  [
+   2,
+   0.0
+  ],
+  [
+   5,
+   0.0
+  ],
+  [
+   10,
+   0.0
+  ],
+  [
+   20,
+   0.0
+  ],
+  [
+   30,
+   0.0
+  ],
+  [
+   40,
+   0.0
+  ]
+ ],
+ "card_seated_bounds": [
+  [
+   -28.0,
+   -1.5,
+   7.3
+  ],
+  [
+   28.0,
+   1.5,
+   71.3
+  ]
+ ],
+ "card_proud_mm": 24.0,
+ "card_0.3_below_seat_overlap_mm3": 3.791,
+ "tag_to_antenna_mm": {
+  "card_centred": 4.18,
+  "card_against_front_wall": 4.58,
+  "card_against_reader_wall": 3.78,
+  "card_reversed_centred": 5.22
+ },
+ "tag_centre_vs_antenna_centre_z": [
+  24.2,
+  24.2
+ ],
+ "base_locked_clash_mm3": 0.0,
+ "base_up_0.2_clash_mm3": 72.108,
+ "base_insert_path_max_clash_mm3": 0.0,
+ "usb_receptacle_front_x": 50.595,
+ "usb_receptacle_front_behind_outer_face_mm": 0.255,
+ "usb_opening": {
+  "50.1": {
+   "y": [
+    -20.786,
+    -11.246
+   ],
+   "z": [
+    36.795,
+    40.655
+   ],
+   "size_mm": [
+    9.54,
+    3.86
+   ]
+  },
+  "50.84": {
+   "y": [
+    -21.376,
+    -10.656
+   ],
+   "z": [
+    36.205,
+    41.245
+   ],
+   "size_mm": [
+    10.72,
+    5.04
+   ]
+  }
+ },
+ "usb_receptacle_section_x50.3": {
+  "y": [
+   -20.486,
+   -11.546
+  ],
+  "z": [
+   37.12,
+   40.33
+  ]
+ },
+ "usb_clearance_per_side_mm": {
+  "-y": 0.3,
+  "+y": 0.3,
+  "bottom": 0.325,
+  "top": 0.325,
+  "note": "Adafruit model receptacle is 3.21 tall; spec 3.26, so top+bottom are 0.025 less each with a spec part"
+ },
+ "usb_min_gap_by_section_mm": {
+  "49.8": 0.3,
+  "50.0": 0.3,
+  "50.2": 0.3
+ },
+ "usb_receptacle_vs_shell_clash_mm3": 0.0,
+ "feather_far_hole_top_z_at_tilt": 33.32,
+ "feather_insert_path_clash_mm3": [
+  [
+   -4.5,
+   -3.0,
+   0.0
+  ],
+  [
+   -4.5,
+   -2.0,
+   0.0
+  ],
+  [
+   -4.5,
+   -1.0,
+   0.0
+  ],
+  [
+   -4.5,
+   -0.5,
+   0.0
+  ],
+  [
+   -4.5,
+   0.0,
+   0.0
+  ],
+  [
+   -3.5,
+   0,
+   0.0
+  ],
+  [
+   -2.5,
+   0,
+   0.0
+  ],
+  [
+   -1.5,
+   0,
+   0.0
+  ],
+  [
+   -0.75,
+   0,
+   0.0
+  ]
+ ],
+ "feather_seated_clash_mm3_total": 0.0,
+ "switch_terminals_to_inner_wall_mm": 5.55,
+ "jst_plug_end_to_front_inner_wall_mm": 5.3,
+ "board_end_to_pocket_floor_mm": 0.2,
+ "feather_far_end_to_stop_mm": 0.15
+}

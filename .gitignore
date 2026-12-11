@@ -1,0 +1,5 @@
+.scratch/
+build/
+sample-library/
+*.keystore
+.DS_Store
