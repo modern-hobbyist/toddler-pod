@@ -36,6 +36,7 @@ Every choice is matched to what toddlers can do yet, with the research behind it
 | **The app** | A home screen for the Innioasis Y2 (and Y1) that a 3-year-old can run. Hard volume cap, audiobook chapters and resume, favorites and hiding in parent mode | [Install on a Y2](docs/install-on-y2.md): one package in Innioasis Updater CE |
 | **The card box** | A 3D-printed NFC box. Slide a card in and the Y2 plays it; pull it out and it pauses. Like a Yoto, with your own files | [Hardware](hardware/nfc-box/README.md), [firmware](firmware/toddlerpod-box/README.md) |
 | **Test tools** | A Mac stand-in for the card box over Bluetooth | `tools/fakebox/box.sh` |
+| **Logo and icons** | The bear-eared click-wheel logo, as SVG and transparent PNGs (logo for light and dark backgrounds, square icon from 16 to 1024 px) | [docs/images](docs/images), [PNGs](docs/images/png) |
 
 ## Controls
 
