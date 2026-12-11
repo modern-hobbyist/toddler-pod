@@ -6,7 +6,7 @@
 </p>
 
 <p align="center"><b>A toddler-proof music and audiobook player, built on a $66 click-wheel MP3 player.</b><br>
-Big covers, no words, no menus, no subscription. Your files, on her player.</p>
+Big covers, nothing to read, no menus, no subscription. Your files, on her player.</p>
 
 <p align="center"><img src="docs/images/ui.gif" alt="Spinning through covers, picking a song, opening an audiobook" width="476"></p>
 
@@ -15,6 +15,19 @@ Big covers, no words, no menus, no subscription. Your files, on her player.</p>
 | ![Cover carousel](docs/images/screen-home.png) | ![Picking a song](docs/images/screen-album-pick.png) | ![Audiobook playing](docs/images/screen-book.png) | ![Parent mode](docs/images/screen-parent.png) |
 
 <sub>Screenshots use the made-up sample library (`tools/make-sample-library.py`).</sub>
+
+## Designed for a 3-year-old
+
+Every choice is matched to what toddlers can do yet, with the research behind it in [docs/design-for-toddlers.md](docs/design-for-toddlers.md).
+
+| At this age she... | So Toddler Pod... |
+|---|---|
+| Can't read | Uses covers as the only navigation. Titles are small and faint, for grown-ups |
+| Can't coordinate two things at once (under 5) | Needs only a wheel and one big button. Parent mode sits behind holding two buttons for 3 seconds, which she can't do |
+| Learns new controls from watching you, not from on-screen hints (under 3) | Has no hints. Show her once |
+| Likes lots of choices (toddlers don't get overloaded, per the research) | Puts the whole library in one endless row, favorites first |
+| Wants the same story again and again | Resumes everything where she left off. Repetition is how 3-year-olds learn words |
+| Turns everything up | Caps the volume where only a grown-up can change it |
 
 ## What's here
 

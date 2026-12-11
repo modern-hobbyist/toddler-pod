@@ -7,7 +7,7 @@
 - **Your Y2 must be on Innioasis Original Software.** If you installed Classy, Rockbox or anything else, go back to Original Software in Updater CE first.
 - **Status:** early. Tested on one Y2 running Original Software 3.2.9, with Updater CE 2.5.6.5 on an Apple Silicon Mac, December 2026. Windows and Linux use the same package but haven't been tried.
 
-> [!warning]
+> [!WARNING]
 > This writes to the Y2's flash. Updater CE's "Original Software" restores the whole player, so the risk is low, but it's your player and your call.
 
 ## What the package changes
@@ -125,7 +125,7 @@ adb shell pm enable com.innioasis.y2/com.innioasis.y1.activity.MainActivity
 
 Plug the Y2 in and copy folders into `ToddlerPod/` on its storage. The folder layout is in the [README](../README.md#putting-music-on-it).
 
-> [!note]
+> [!NOTE]
 > File names with `?`, `"`, `:` or `*` won't copy to the Y2. Rename them first.
 
 **Parent mode:** hold both volume buttons for 3 seconds.
