@@ -3,3 +3,5 @@ build/
 sample-library/
 *.keystore
 .DS_Store
+firmware/toddlerpod-box/y2_address.h
+tools/fakebox/y2-address

@@ -463,6 +463,10 @@ public final class HomeActivity extends Activity implements PlayerService.Listen
         r.add(new ParentMenu.Row("USB storage (copy music)", null, false, new Runnable() {
             @Override public void run() { openUsbStorage(); }
         }));
+        android.bluetooth.BluetoothAdapter bt = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
+        String addr = bt == null ? "no Bluetooth" : bt.isEnabled() ? bt.getAddress() : "Bluetooth off";
+        // The card box firmware needs this address (firmware/toddlerpod-box/y2_address.h).
+        r.add(new ParentMenu.Row("Card box address", addr, false, null));
         r.add(new ParentMenu.Row("Rescan library", null, false, new Runnable() {
             @Override public void run() { rescan(); }
         }));

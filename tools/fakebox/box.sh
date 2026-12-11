@@ -7,11 +7,12 @@
 #   tools/fakebox/box.sh remove          card out (pauses)
 #   tools/fakebox/box.sh ping            link check
 #
-# Y2_BT overrides the Y2's Bluetooth address.
+# The Y2's Bluetooth address comes from tools/fakebox/y2-address (not committed) or Y2_BT.
 
 set -e
 cd "${0:A:h}/../.."
-Y2="${Y2_BT:-FE:9A:46:65:82:DA}"
+Y2="${Y2_BT:-$(cat tools/fakebox/y2-address 2>/dev/null)}"
+[[ -n $Y2 ]] || { echo "Set your Y2's Bluetooth address: echo XX:XX:XX:XX:XX:XX > tools/fakebox/y2-address"; echo "(on the Y2: parent mode, Card box address)"; exit 1; }
 BIN=build/fakebox
 
 if [[ ! -x $BIN || tools/fakebox/fakebox.swift -nt $BIN ]]; then
