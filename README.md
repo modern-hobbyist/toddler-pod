@@ -8,6 +8,8 @@
 <p align="center"><b>A toddler-proof music and audiobook player, built on a $66 click-wheel MP3 player.</b><br>
 Big covers, no words, no menus, no subscription. Your files, on her player.</p>
 
+<p align="center"><img src="docs/images/ui.gif" alt="Spinning through covers, picking a song, opening an audiobook" width="476"></p>
+
 | Spin to pick | Albums: the wheel highlights a song, center plays it | Audiobooks resume where she left off | Parent mode, behind a 3-second button hold |
 |---|---|---|---|
 | ![Cover carousel](docs/images/screen-home.png) | ![Picking a song](docs/images/screen-album-pick.png) | ![Audiobook playing](docs/images/screen-book.png) | ![Parent mode](docs/images/screen-parent.png) |
