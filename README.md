@@ -48,7 +48,7 @@ Every choice is matched to what toddlers can do yet, with the research behind it
 | Hold both volume buttons 3 s | Parent mode (a ring fills while held). Works on the Y2; the emulator's Android swallows this combo | same |
 | Hold Volume Up, press Back twice | Parent mode, the other way in (works on the emulator) | same |
 
-Parent mode is an iPod-style list: wheel moves, center picks, Back goes up a level. It has Favorites (shown first in the carousel, reorderable), Hidden, Max volume, Display timeout, Sleep timer, Background, Rescan, Android Settings, and other home screens.
+Parent mode is an iPod-style list: wheel moves, center picks, Back goes up a level. It has Favorites (shown first in the carousel, reorderable), Hidden, Max volume, Display timeout, Wheel click, Sleep timer, Background, Rescan, Android Settings, and other home screens.
 
 Emulator keys: arrows = wheel, Enter = center, Esc = back, Space = play/pause, Page Up/Down or P/N = previous/next, M = parent mode. Mouse: drag = wheel, click = center, drag down = back, click the left/right edge while playing = previous/next.
 

@@ -11,8 +11,8 @@ Toddler Pod is designed around what 2- to 4-year-olds can and can't do yet. Most
 
 | Design choice | Why | Evidence |
 |---|---|---|
-| **Covers are the only thing she needs to read.** Titles appear small and faint, for grown-ups | Pre-readers can't use words. Children around 2½ to 3 start to understand that a picture stands for a real thing, and pictures that look like the real thing work best | DeLoache's picture studies: understanding emerges around the middle of the third year, helped by resemblance ([DeLoache, *Becoming symbol-minded*](http://matt.colorado.edu/teaching/highcog/fall11/readings/d4.pdf)). Later work found it still shaky at that age ([Toddlers' referential understanding of pictures](https://www.sciencedirect.com/science/article/abs/pii/S0022096509001301)). NN/g sorts ages 3 to 5 as pre-readers and recommends icons with literal meanings ([NN/g young users research](https://www.nngroup.com/reports/topic/young-users/)) |
-| **A physical wheel and one big center button,** no touchscreen | Under-5s have limited fine motor control. Big, simple targets need little coordination | NN/g: "children under 5 have limited motor abilities and require very simple physical interactions"; a single big button "required little motor-coordination ability" ([NN/g, physical development](https://www.nngroup.com/articles/children-ux-physical-development/)) |
+| **Covers are the only thing she needs to read.** Titles stay, small and faint, so a grown-up can tell two similar covers apart | Pre-readers can't use words. Children around 2½ to 3 start to understand that a picture stands for a real thing, and pictures that look like the real thing work best | DeLoache's picture studies: understanding emerges around the middle of the third year, helped by resemblance ([DeLoache, *Becoming symbol-minded*](http://matt.colorado.edu/teaching/highcog/fall11/readings/d4.pdf)). Later work found it still shaky at that age ([Toddlers' referential understanding of pictures](https://www.sciencedirect.com/science/article/abs/pii/S0022096509001301)). NN/g sorts ages 3 to 5 as pre-readers and recommends icons with literal meanings ([NN/g young users research](https://www.nngroup.com/reports/topic/young-users/)) |
+| **A physical wheel and one big center button,** no touchscreen. **A soft click on every wheel step,** like the original iPod (parent mode can switch it off) | Under-5s have limited fine motor control. Big, simple targets need little coordination. The click confirms each step by ear | NN/g: "children under 5 have limited motor abilities and require very simple physical interactions"; a single big button "required little motor-coordination ability" ([NN/g, physical development](https://www.nngroup.com/articles/children-ux-physical-development/)). Audio cues start helping between 3 and 3½ (Hiniker et al., below); that study tested instructions, not feedback sounds, so the click's evidence is indirect |
 | **Parent mode needs both volume buttons held for 3 seconds** | The same research, used in reverse: something a toddler can't do makes a good lock | NN/g: designs for under-5s "should not require complex motor coordination such as two-handed use or quick manual actions" ([NN/g](https://www.nngroup.com/articles/children-ux-physical-development/)) |
 | **The carousel wraps around,** so there's no end to get stuck at, and no home screen to navigate back to | Fewer places to get lost. Young children tend to keep browsing what's in front of them rather than go back to a home page | NN/g observed 3- to 5-year-olds browsing related content rather than returning home ([NN/g](https://www.nngroup.com/articles/children-ux-physical-development/)) |
 | **The whole library is in one row,** with favorites first | Toddlers like having choices and don't get overwhelmed by many | 2½-year-olds chose to choose on 70% of trials, more so with more options (2 to 53), with "no evidence of choice overload" ([Castelo et al., 2023](https://www.frontiersin.org/journals/developmental-psychology/articles/10.3389/fdpys.2023.1317426/full)). Some older work hints at overload when no clear favorite is available ([comparative review](https://www.researchgate.net/publication/352223454_A_Comparative_Perspective_on_the_Paradox_of_Choice)), which favorites-first covers |
@@ -32,14 +32,14 @@ Toddler Pod is designed around what 2- to 4-year-olds can and can't do yet. Most
 
 ## Ideas not built yet
 
-Ranked by how much the research supports them. Each is optional: a 3-year-old figured out the current version mostly on her own.
+Optional: a 3-year-old figured out the current version mostly on her own.
 
 | Idea | Why | Evidence |
 |---|---|---|
-| **Hide titles in kid mode** (they're already small and faint) | She can't read them, and they draw a grown-up's eye, not hers | Pre-readers can't use text (NN/g age bands). Low priority |
-| **A soft click on each wheel step,** like the original iPod | Hearing a response to each movement makes cause and effect clear | Audio starts helping preschoolers between 3 and 3½ (Hiniker et al.). Indirect: that study tested instructions, not feedback sounds |
 | **Set the volume cap in decibels for her headphones,** with a sound meter app | Turns "60%" into the WHO child limit | WHO-ITU child mode, 75 dB |
-| **Photo covers of real characters or objects** for homemade items | Pictures that look like the real thing are understood earlier | DeLoache: understanding is helped by how closely the picture resembles the thing |
+| **Photo covers of real characters or objects** for homemade items | Pictures that look like the real thing are understood earlier. Plain album covers can also look alike, to her and to you | DeLoache: understanding is helped by how closely the picture resembles the thing |
+
+**Decided against:** hiding titles in kid mode. They're subtle enough, and they're there for parents.
 
 ## Sources
 
