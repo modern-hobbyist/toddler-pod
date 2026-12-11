@@ -1,8 +1,26 @@
-# Toddler Pod
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+    <img src="docs/images/logo.svg" alt="Toddler Pod" width="420">
+  </picture>
+</p>
 
-A home-screen app for the Innioasis Y1/Y2 that a 3-year-old can run: a row of big covers, the wheel slides it, the center button plays. No text, no menus, a hard volume cap, and audiobooks resume where she left off.
+<p align="center"><b>A toddler-proof music and audiobook player, built on a $66 click-wheel MP3 player.</b><br>
+Big covers, no words, no menus, no subscription. Your files, on her player.</p>
 
-Install on a Y2: [docs/install-on-y2.md](docs/install-on-y2.md). NFC card box: [hardware/nfc-box](hardware/nfc-box/README.md).
+| Spin to pick | Albums: the wheel highlights a song, center plays it | Audiobooks resume where she left off | Parent mode, behind a 3-second button hold |
+|---|---|---|---|
+| ![Cover carousel](docs/images/screen-home.png) | ![Picking a song](docs/images/screen-album-pick.png) | ![Audiobook playing](docs/images/screen-book.png) | ![Parent mode](docs/images/screen-parent.png) |
+
+<sub>Screenshots use the made-up sample library (`tools/make-sample-library.py`).</sub>
+
+## What's here
+
+| Part | What it is | Start here |
+|---|---|---|
+| **The app** | A home screen for the Innioasis Y2 (and Y1) that a 3-year-old can run. Hard volume cap, audiobook chapters and resume, favorites and hiding in parent mode | [Install on a Y2](docs/install-on-y2.md): one package in Innioasis Updater CE |
+| **The card box** | A 3D-printed NFC box. Slide a card in and the Y2 plays it; pull it out and it pauses. Like a Yoto, with your own files | [Hardware](hardware/nfc-box/README.md), [firmware](firmware/toddlerpod-box/README.md) |
+| **Test tools** | A Mac stand-in for the card box over Bluetooth | `tools/fakebox/box.sh` |
 
 ## Controls
 
