@@ -103,17 +103,18 @@ def shell_parts():
     s = s + box(-hs - p['ew'], hs + p['ew'], -hw - p['fw'], -hw, zw, zs)     # front wall
     s = s + box(-hs - p['ew'], hs + p['ew'], hw, hw + p['rw'], zw, zs)       # reader (back) wall
     s = s + box(-hs - p['ew'], -hs, -hw - p['fw'], hw + p['rw'], zw, zs)     # -X end wall
-    s = s + box(28.7, 40.3, -4.8, 4.8, zw, zs)                                 # switch housing
+    s = s + box(28.7, 41.3, -4.8, 4.8, zw, zs)                                 # switch housing (to 41.3 since 2026-12-12: 10.5 mm switch body)
     s = s + box(20.85, 23.6, 3.1, 6.5, zw, zs) + box(-23.6, -20.85, 3.1, 6.5, zw, zs)   # PN532 rails
-    s = s + box(-32.1, 32.1, 18.4, 20.0, zw, zs) + box(-32.1, 32.1, 28.0, 29.6, zw, zs) # battery long walls
-    s = s + box(-32.1, -30.5, 18.4, 29.6, zw, 20.0) + box(30.5, 32.1, 18.4, 29.6, zw, 20.0)  # battery end walls (low)
+    # battery pocket, 2026-12-12: Charlie's LiPo measured 54 x 34.34 x 10.38 -> pocket 55.0 x 11.4 (0.5 per side), centred y 24
+    s = s + box(-29.1, 29.1, 16.7, 18.3, zw, zs) + box(-29.1, 29.1, 29.7, 31.3, zw, zs) # battery long walls
+    s = s + box(-29.1, -27.5, 16.7, 31.3, zw, 20.0) + box(27.5, 29.1, 16.7, 31.3, zw, 20.0)  # battery end walls (low)
     for sg in (1, -1):                                                         # lock-screw bosses, flush with the ledge
         s = s + cyl(sg * p['screw_x'], sg * p['screw_y'], p['tb'], zs, 8.0)
     for (x, y) in FEATHER_HOLES:
         s = s + cyl(x, y, 37.1, zs, 4.5, 64) + cyl(x, y, 34.4, 37.1, 2.3, 64)
         s = s + Manifold.cylinder(0.4, 0.75, 1.15, 64).translate([x, y, 34.0])   # 0.4 mm tip chamfer: lead-in for the swing-up
     s = s + box(-2.95, -1.45, -21.5, -10.5, 34.5, zs)                          # Feather end stop (takes plug push)
-    s = s - box(28.6, 40.4, -4.9, -4.3, 31.0, zs)                              # relief in the switch housing for the Feather edge (V1 overlapped 0.2)
+    s = s - box(28.6, 41.4, -4.9, -4.3, 31.0, zs)                              # relief in the switch housing for the Feather edge (V1 overlapped 0.2)
     s = s + cyl(18.26, -10.7, 40.2, zs, 6.4, 64)                               # light tube
     st['C_internals'] = s
     # slot through, mouth chamfer
@@ -130,11 +131,14 @@ def shell_parts():
         s = s + blk
     st['E_slopes'] = s
     # switch pocket, lever window, terminal slit, ribs, filament pin (as V1)
-    s = s - box(28.0, 29.2, -2.6, 2.6, 3.0, 30.5)
-    s = s - box(29.2, 38.9, -3.35, 3.35, 3.0, 30.5)
-    s = s - box(38.8, 41.0, -1.8, 1.8, 3.0, 30.0)
-    s = s + box(38.65, 38.9, 2.2, 2.8, 10.6, 30.5) + box(38.65, 38.9, -2.8, -2.2, 10.6, 30.5)
-    s = s - cyl_y(35.8, 15.8, -6, 6, 2.0)
+    # switch pocket, 2026-12-12 (rev. b): measured BODY 10.5 x 6.44 x 20 (plunger boss on top of that). Body top stays on the 29.2
+    # shoulder, so the lever geometry is unchanged; the extra height goes to the terminal side. The pin hole is a slot x 35.8..36.8
+    # so the pin fits whether the hole sits 6.6 mm (datasheet) or up to 7.6 mm below the body top
+    s = s - box(28.0, 29.2, -2.6, 2.6, 3.0, 30.9)
+    s = s - box(29.2, 39.9, -3.35, 3.35, 3.0, 30.9)
+    s = s - box(38.8, 42.0, -1.8, 1.8, 3.0, 30.4)
+    s = s + box(39.6, 39.9, 2.2, 2.8, 10.6, 30.5) + box(39.6, 39.9, -2.8, -2.2, 10.6, 30.5)
+    s = s - cyl_y(35.8, 15.8, -6, 6, 2.0) - cyl_y(36.8, 15.8, -6, 6, 2.0) - box(35.8, 36.8, -6, 6, 14.8, 16.8)
     # PN532 grooves
     s = s - box(20.6, 21.6, 3.1, 4.9, 3.0, zs) - box(-21.6, -20.6, 3.1, 4.9, 3.0, zs)
     # screw pilots, light tube bore

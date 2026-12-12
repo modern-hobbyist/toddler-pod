@@ -43,6 +43,13 @@ for kind, b, m in pieces:
     if v > 1e-3: hits.append([kind, np.round(b, 2).tolist(), round(v, 3)])
 cl['feather_components'] = hits
 out['clash_mm3'] = cl
+# battery lead and extension (2026-12-12): tubes, mated connector and coil zone vs printed parts, switch, battery, PN532, Feather
+others = Manifold.batch_boolean([printed, P['switch'], P['battery'], P['pn532_pcb'], P['pn532_parts'], P['usb_plug_shell']] + [m for _, _, m in pieces],
+                                __import__('manifold3d').OpType.Add)
+L = lambda k: round(float(np.linalg.norm(np.diff(np.array(P[k]), axis=0), axis=1).sum()), 1)
+out['battery_lead'] = {'batt_lead_route_length_mm': L('batt_lead_route'), 'ext_route_length_mm': L('ext_route'),
+                       'clash_mm3': {k: round((P[k] ^ others).volume(), 3) for k in ('batt_lead_tube', 'ext_tube', 'ext_connector', 'ext_coil_zone')},
+                       'note': 'battery lead about 60 mm stretched (Charlie); extension Adafruit 1131, 500 mm'}
 out['clash_note'] = 'expected contact: the two Feather pins pass through the board holes (board bbox), nothing else'
 # 3. card: seated and along its insertion path (lever excluded: it yields)
 cs = []
@@ -124,10 +131,19 @@ out['feather_insert_path_clash_mm3'] = path
 out['feather_seated_clash_mm3_total'] = round((fm ^ shell).volume(), 3)
 # 8. distances worth knowing
 xi = W2 - G.P['wall']
-out['switch_terminals_to_inner_wall_mm'] = round(xi - 42.3, 2)
+out['switch_terminals_to_inner_wall_mm'] = round(xi - 43.3, 2)
 out['jst_plug_end_to_front_inner_wall_mm'] = round(-(G.P['D2'] - G.P['wall']) - (-29.2), 2) * -1
 out['board_end_to_pocket_floor_mm'] = round(G.P['usb_skin_in'] - 49.5, 2)
 out['feather_far_end_to_stop_mm'] = round(-1.3 - (-1.45), 2)
+# switch slid up into its pocket from the open bottom (body, plunger, terminals; the lever yields): only the crush ribs may touch
+out['switch_insert_path_clash_mm3'] = [[dz, round((P['switch'].translate([0, 0, -dz]) ^ shell).volume(), 3)] for dz in (0, 2, 5, 10, 15, 20, 26)]
+out['battery_pocket_clearance_mm'] = {'thickness_per_side': round((11.4 - 10.38) / 2, 3), 'length_per_end': round((55.0 - 54.0) / 2, 3),
+                                      'top_to_skin': round(G.P['zs'] - (4.0 + 34.34), 2)}
+out['switch_pocket_clearance_mm'] = {'thickness_per_side': round((6.7 - 6.44) / 2, 3), 'rib_crush_on_10.5_body': round(39.7 - 39.6, 3),
+                                     'body_bottom_to_pocket_wall': round(39.9 - 39.7, 3), 'body_ends_to_pocket_top': round(30.9 - 30.5, 3),
+                                     'terminal_side_wall': round(41.3 - 39.9, 2)}
+# 1.75 mm filament pin through the switch's lower hole, for a hole 6.6 (datasheet) to 7.6 mm below the body top: must clear the shell
+out['switch_pin_clash_mm3'] = {str(round(x - 29.2, 1)): round((G.cyl_y(x, 15.8, -6, 6, 1.75) ^ shell).volume(), 4) for x in (35.8, 36.3, 36.8)}
 dest = J + ('work/check-ref.json' if REF else 'work/check.json')
 json.dump(out, open(dest, 'w'), indent=1)
 print(json.dumps(out, indent=None)[:6000])

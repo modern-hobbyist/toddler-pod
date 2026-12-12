@@ -12,6 +12,7 @@ Kif, 2026-12-04. Full detail: [README](../README.md), design note in the vault (
 | Feather | Pressed straight up onto 4 pins | **Tilted 4.5° (far end down) about (49.4, -16.016, 36.3), slid +X about 3 mm into the wall pocket, then swung up to level onto 2 pins.** `FEATHER_T` (final position) is unchanged |
 | Battery plug | Plugged last | Plugged last, from the front, into the Feather's side-entry JST |
 | Card, switch, PN532, battery, light ring | | Unchanged positions |
+| Battery, switch (2026-12-12) | | Proxies now Charlie's measured parts: battery 54 x 34.34 x 10.38 at y 24, switch body 10.5 x 6.44 x 20 (housing 1 mm longer), plus battery extension proxies `batt_lead_tube`, `ext_tube`, `ext_connector`, `ext_coil_zone`. `video/blender/meshes/battery.stl` and `switch.stl` are the old sizes: re-run `export_meshes.py`. See [2026-12-12-fit-fixes.md](2026-12-12-fit-fixes.md) |
 
 ## parts.py
 

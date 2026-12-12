@@ -1,7 +1,7 @@
 {
  "mode": "SolidCraft STLs",
  "volumes": {
-  "shell": 78868.3,
+  "shell": 78429.4,
   "ring": 1797.2,
   "base": 25198.1,
   "card": 8986.5
@@ -33,21 +33,32 @@
   ]
  },
  "xor_vs_reference_mm3": {
-  "shell": 15.5,
+  "shell": 15.6,
   "ring": 0.4,
   "base": 37.8
  },
  "clash_mm3": {
   "pn532_pcb": 0.0,
   "pn532_parts": 0.0,
-  "switch": 1.188,
-  "lever_seated": -0.0,
+  "switch": 2.388,
+  "lever_seated": 0.0,
   "battery": 0.0,
   "usb_plug": 0.0,
   "usb_plug_shell": 0.0,
   "jst_plug": 0.0,
   "jst_wire_bend": 0.0,
   "feather_components": []
+ },
+ "battery_lead": {
+  "batt_lead_route_length_mm": 35.3,
+  "ext_route_length_mm": 92.3,
+  "clash_mm3": {
+   "batt_lead_tube": 0.0,
+   "ext_tube": 0.0,
+   "ext_connector": 0.0,
+   "ext_coil_zone": 0.0
+  },
+  "note": "battery lead about 60 mm stretched (Charlie); extension Adafruit 1131, 500 mm"
  },
  "clash_note": "expected contact: the two Feather pins pass through the board holes (board bbox), nothing else",
  "card_vs_box_by_lift_mm3": [
@@ -108,7 +119,7 @@
   24.2,
   24.2
  ],
- "base_locked_clash_mm3": -0.0,
+ "base_locked_clash_mm3": 0.0,
  "base_up_0.2_clash_mm3": 72.095,
  "base_insert_path_max_clash_mm3": 0.0,
  "usb_receptacle_front_x": 50.595,
@@ -214,9 +225,56 @@
    0.0
   ]
  ],
- "feather_seated_clash_mm3_total": -0.0,
- "switch_terminals_to_inner_wall_mm": 5.55,
+ "feather_seated_clash_mm3_total": 0.0,
+ "switch_terminals_to_inner_wall_mm": 4.55,
  "jst_plug_end_to_front_inner_wall_mm": 5.3,
  "board_end_to_pocket_floor_mm": 0.2,
- "feather_far_end_to_stop_mm": 0.15
+ "feather_far_end_to_stop_mm": 0.15,
+ "switch_insert_path_clash_mm3": [
+  [
+   0,
+   2.388
+  ],
+  [
+   2,
+   2.148
+  ],
+  [
+   5,
+   1.788
+  ],
+  [
+   10,
+   1.188
+  ],
+  [
+   15,
+   0.588
+  ],
+  [
+   20,
+   0.0
+  ],
+  [
+   26,
+   0.0
+  ]
+ ],
+ "battery_pocket_clearance_mm": {
+  "thickness_per_side": 0.51,
+  "length_per_end": 0.5,
+  "top_to_skin": 6.56
+ },
+ "switch_pocket_clearance_mm": {
+  "thickness_per_side": 0.13,
+  "rib_crush_on_10.5_body": 0.1,
+  "body_bottom_to_pocket_wall": 0.2,
+  "body_ends_to_pocket_top": 0.4,
+  "terminal_side_wall": 1.4
+ },
+ "switch_pin_clash_mm3": {
+  "6.6": 0.0,
+  "7.1": 0.0,
+  "7.6": 0.0
+ }
 }
