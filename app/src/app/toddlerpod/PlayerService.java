@@ -60,6 +60,7 @@ public final class PlayerService extends Service {
         prefs = getSharedPreferences("positions", MODE_PRIVATE);
         volumeCap = new Prefs(this).volumeCap();
         registerReceiver(noisy, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
+        HeadphoneAmp.ensureMax();
         enforceVolumeCap();
     }
 
@@ -316,6 +317,7 @@ public final class PlayerService extends Service {
         if (player == null) return;
         int focus = audio.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN);
         if (focus != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return;
+        HeadphoneAmp.ensureMax(); // the stock app may have reset it since
         enforceVolumeCap();
         player.start();
         playing = true;
